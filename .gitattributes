@@ -1,0 +1,8 @@
+# 统一换行符处理，消除 CRLF/LF 警告
+* text=auto
+*.py text eol=lf
+*.bat text eol=crlf
+*.md text eol=lf
+*.json text eol=lf
+*.ico binary
+*.exe binary

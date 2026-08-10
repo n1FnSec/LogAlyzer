@@ -1,0 +1,16 @@
+Aug  5 09:00:01 server1 sshd[12345]: Accepted password for root from 192.168.1.50 port 54321 ssh2
+Aug  5 09:00:02 server1 systemd[1]: Started Session 42 of user bob.
+Aug  5 09:00:03 server1 kernel: eth0: link up, 1000 Mbps, full duplex
+Aug  5 09:00:04 server1 nginx[884]: warning: upstream timed out
+Aug  5 09:00:05 server1 cron[9021]: (root) CMD (/usr/bin/backup.sh)
+Aug  5 09:00:06 server1 sshd[12399]: Failed password for invalid user admin from 10.0.0.9 port 44444 ssh2
+Aug  5 09:00:07 server1 systemd[1]: dbus.service: Main process exited, code=exited, status=1/FAILURE
+Aug  5 09:00:08 server1 app[7788]: ERROR database connection refused
+Aug  5 09:00:09 server1 kernel: Out of memory: Kill process 7788 (app)
+<34>1 2026-08-05T09:00:10.000Z server1 app 7789 - - Application started successfully
+<29>1 2026-08-05T09:00:11.000Z server1 app 7789 - - Config loaded
+<21>1 2026-08-05T09:00:12.000Z server1 app 7789 - - CRITICAL disk full
+Aug  5 09:00:13 server1 sshd[12400]: Failed password for invalid user admin from 10.0.0.9 port 44445 ssh2
+Aug  5 09:00:14 server1 nginx[884]: error: too many open files
+Aug  5 09:00:15 server1 systemd[1]: Started Session 43 of user alice.
+Aug  5 09:00:16 server1 cron[9030]: (root) CMD (/usr/bin/cleanup.sh)

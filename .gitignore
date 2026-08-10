@@ -1,0 +1,31 @@
+# ===== 构建产物（PyInstaller） =====
+build/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+*.spec.bak
+
+# ===== 打包出的可执行文件（通过 GitHub Release 发布，不进仓库） =====
+LogAlyzer.exe
+
+# ===== 本地敏感 / 运行态配置（含真实 API key，切勿提交！） =====
+ai_config.json
+.mcp_last_log
+.mcp.json
+
+# ===== 临时 / 日志文件 =====
+*.log
+!samples/*.log
+err.txt
+guilog.txt
+logalyzer_error.log
+pid.txt
+nul
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
