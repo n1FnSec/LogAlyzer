@@ -31,8 +31,7 @@ Windows 事件日志、调用 AI 助手解读、通过 MCP 把分析结果暴露
 
 ## 安装与运行
 
-需要**带 tkinter 的 Python**（官方安装包默认包含；开发环境用系统 Python 3.11.9，
-managed Python 3.13 不含 tkinter，不能跑 GUI）。
+需要**带 tkinter 的 Python**（官方安装包默认包含即可）。
 
 **方式一（推荐，双击运行）**
 
@@ -120,22 +119,17 @@ token 上），插上 token 跑上述命令即可。自签名证书无效（系�
   方法、路径、状态码、IP、延迟等），时间统一转 UTC 感知 datetime。
 - **分析引擎**：`analyzer.py` 是纯标准库，不依赖任何 GUI；`ingest(path)` 读文件并解析，
   返回 `(records, meta)`。无头场景（MCP server、CLI）直接复用。
-- **GUI 与异步**：`app.py` 用 tkinter。`Tk` 非线程安全——任何耗时外部调用（如 wevtutil）
-  都放后台线程，结果经 `queue.Queue` 回传，主线程用 `root.after` 轮询刷新，绝不在后台
-  线程直接操作 UI。
-- **零子进程黑框**：所有 `subprocess` 调用（wevtutil / powershell）均带
-  `CREATE_NO_WINDOW`，`--windowed` 打包后不会闪黑色控制台窗口。
-- **冻结安全**：打包后通过 `sys.executable` 目录解析配置路径，MCP 子进程改用
-  `LogAlyzer.exe --stdio` 自身，避免临时解压目录导致配置丢失。
+- **GUI**：`app.py` 用 `tkinter` 实现界面与图表绘制；耗时操作（如读取 Windows 事件日志）
+  在后台线程执行，避免界面卡顿。
 
 ---
 
 ## 安全须知（重要）
 
 - **AI key 以明文存储**：`ai_config.json` 以明文保存你填写的 API key，位于程序同目录，
-  仅本机可读。该文件**已加入 `.gitignore`，切勿提交到任何公开仓库**。
-- ⚠️ **如果你曾把含真实 key 的版本推送过 GitHub**，请立即去对应服务商后台
-  **轮换 / 吊销** 该 key（仓库历史里删掉也不够，key 可能已被爬取）。
+  仅本机可读。该文件**已加入 `.gitignore`，请勿提交到任何公开仓库**。
+- ⚠️ 一旦 key 泄露，请立即到对应服务商后台**轮换 / 吊销** 该 key（仅从仓库删除历史记录
+  不够，key 可能已被爬取）。
 - 本工具不做任何网络上报；只有你主动使用「AI 助手」功能时，才会把你选中的日志片段
   发往你配置的 `base_url`。
 
